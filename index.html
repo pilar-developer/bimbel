@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akar Langit - Bimbel Online</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: #fff7f2;
+        overflow-x: hidden;
+      }
+      .navbar {
+        background: rgba(255, 107, 53, 0.9);
+        backdrop-filter: blur(10px);
+      }
+      .hero {
+        background: linear-gradient(135deg, #ff6b35, #ff9f1c);
+        color: #fff;
+        padding: 140px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero:before,
+      .hero:after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        animation: float 8s infinite ease-in-out;
+      }
+      .hero:before {
+        width: 260px;
+        height: 260px;
+        top: -60px;
+        left: -60px;
+      }
+      .hero:after {
+        width: 180px;
+        height: 180px;
+        bottom: -40px;
+        right: 10%;
+      }
+      .card {
+        border: none;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: 0.35s;
+      }
+      .card:hover {
+        transform: translateY(-10px) scale(1.02);
+      }
+      .section-title {
+        font-weight: 800;
+      }
+      .footer {
+        background: linear-gradient(135deg, #1f1f1f, #2f2f2f);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .footer:before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 180px;
+        height: 180px;
+        background: rgba(255, 107, 53, 0.18);
+        border-radius: 50%;
+      }
+      .footer:after {
+        content: "";
+        position: absolute;
+        bottom: -50px;
+        left: -50px;
+        width: 220px;
+        height: 220px;
+        background: rgba(255, 159, 28, 0.12);
+        border-radius: 50%;
+      }
+      .footer-links a {
+        color: #ddd;
+        text-decoration: none !important;
+        display: block;
+        margin: 6px 0;
+        transition: 0.3s;
+        border-bottom: none;
+      }
+      .footer-links a:hover {
+        color: #ff9f1c;
+        transform: translateX(5px);
+      }
+      .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        margin: 0 6px;
+        font-size: 18px;
+        transition: 0.3s;
+        text-decoration: none;
+        border-bottom: none;
+      }
+      .social-icons a:hover {
+        background: #ff6b35;
+        transform: translateY(-4px);
+      }
+      .icon-lg {
+        font-size: 42px;
+        color: #ff6b35;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 1s;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: none;
+      }
+      .btn-modern {
+        border-radius: 30px;
+        padding: 12px 28px;
+        font-weight: 700;
+      }
+      .stats {
+        margin-top: 40px;
+      }
+      .stats h3 {
+        font-weight: 800;
+      }
+      .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+      }
+      .pricing-card {
+        background: #fff;
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: 0.35s;
+      }
+      .pricing-card:hover {
+        transform: translateY(-8px);
+      }
+      .testimonial {
+        background: #fff;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      }
+      .badge-popular {
+        background: #ff9f1c;
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+      }
+      .chat-float {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        background: #25d366;
+        color: #fff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+      }
+      .loader {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      .spinner-grow {
+        width: 4rem;
+        height: 4rem;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(25px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div class="spinner-grow text-primary"></div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">Akar Langit</a>
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#program">Program</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#keunggulan">Keunggulan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <section class="hero text-center">
+      <div class="container position-relative">
+        <div class="row align-items-center">
+          <div class="col-lg-7 text-lg-start text-center">
+            <h1 class="display-3 fw-bold">
+              Belajar Lebih Tinggi Bersama Akar Langit
+            </h1>
+            <p class="lead">
+              Bimbel online modern untuk SD, SMP, SMA serta persiapan tes masuk
+              BUMN & CPNS.
+            </p>
+            <a href="#program" class="btn btn-light btn-modern mt-3 me-2"
+              >Lihat Program</a
+            ><a href="#kontak" class="btn btn-outline-light btn-modern mt-3"
+              >Konsultasi</a
+            >
+            <div class="row text-center stats">
+              <div class="col-4">
+                <h3>5K+</h3>
+                <small>Siswa</small>
+              </div>
+              <div class="col-4">
+                <h3>120+</h3>
+                <small>Mentor</small>
+              </div>
+              <div class="col-4">
+                <h3>95%</h3>
+                <small>Kepuasan</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="glass p-4 text-center">
+              <i class="bx bxs-graduation display-1"></i>
+              <h4>Kelas Interaktif</h4>
+              <p>
+                Live class, video replay, tryout online, dan progress report.
+              </p>
+            </div>
+          </div>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 120">
+          <path
+            fill="#fff7f2"
+            d="M0,64L80,74.7C160,85,320,107,480,101.3C640,96,800,64,960,53.3C1120,43,1280,53,1360,58.7L1440,64L1440,160L1360,160C1280,160,1120,160,960,160C800,160,640,160,480,160C320,160,160,160,80,160L0,160Z"
+          ></path>
+        </svg>
+      </div>
+    </section>
+    <section id="tentang" class="py-5 reveal">
+      <div class="container text-center">
+        <h2 class="section-title mb-4">Tentang Kami</h2>
+        <p>
+          Akar Langit adalah platform bimbingan belajar online yang membantu
+          siswa dan pencari kerja mencapai impian melalui pembelajaran
+          interaktif, mentor berpengalaman, dan materi terupdate.
+        </p>
+      </div>
+    </section>
+    <section id="program" class="py-5 bg-light reveal">
+      <div class="container">
+        <h2 class="section-title text-center mb-5">Program Kami</h2>
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="card h-100 text-center p-3">
+              <i class="bx bxs-book icon-lg"></i>
+              <h5>SD</h5>
+              <p>Belajar dasar matematika, IPA, Bahasa Indonesia.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card h-100 text-center p-3">
+              <i class="bx bxs-school icon-lg"></i>
+              <h5>SMP</h5>
+              <p>Pendalaman materi dan persiapan ujian.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card h-100 text-center p-3">
+              <i class="bx bxs-graduation icon-lg"></i>
+              <h5>SMA</h5>
+              <p>Fokus UTBK, SNBT, dan mapel utama.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card h-100 text-center p-3">
+              <i class="bx bxs-briefcase icon-lg"></i>
+              <h5>BUMN & CPNS</h5>
+              <p>Tryout, psikotes, TWK, TIU, TKP.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="keunggulan" class="py-5 reveal">
+      <div class="container">
+        <h2 class="section-title text-center mb-5">Kenapa Memilih Kami?</h2>
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <i class="bx bx-video icon-lg"></i>
+            <h5>Kelas Live</h5>
+            <p>Belajar langsung bersama mentor profesional.</p>
+          </div>
+          <div class="col-md-4">
+            <i class="bx bx-time-five icon-lg"></i>
+            <h5>Fleksibel</h5>
+            <p>Akses materi kapan saja dan di mana saja.</p>
+          </div>
+          <div class="col-md-4">
+            <i class="bx bx-bar-chart-alt icon-lg"></i>
+            <h5>Progress Report</h5>
+            <p>Pantau perkembangan belajar secara berkala.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 reveal">
+      <div class="container">
+        <h2 class="section-title text-center mb-5">Paket Belajar</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="pricing-card text-center">
+              <h4>Basic</h4>
+              <h2 class="fw-bold">Rp99K</h2>
+              <p>/bulan</p>
+              <p>Akses video materi + latihan soal</p>
+              <button class="btn btn-outline-primary btn-modern">
+                Pilih Paket
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pricing-card text-center border border-primary">
+              <span class="badge-popular">POPULAR</span>
+              <h4 class="mt-3">Pro</h4>
+              <h2 class="fw-bold">Rp199K</h2>
+              <p>/bulan</p>
+              <p>Live class + tryout + mentor</p>
+              <button class="btn btn-primary btn-modern">Pilih Paket</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pricing-card text-center">
+              <h4>Elite</h4>
+              <h2 class="fw-bold">Rp299K</h2>
+              <p>/bulan</p>
+              <p>Semua fitur + konsultasi privat</p>
+              <button class="btn btn-outline-primary btn-modern">
+                Pilih Paket
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-light reveal">
+      <div class="container">
+        <h2 class="section-title text-center mb-5">Testimoni Siswa</h2>
+        <div id="testi" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="testimonial text-center">
+                <p>Belajar di Akar Langit bikin nilai saya naik drastis!</p>
+                <h6>- Rani, SMA</h6>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="testimonial text-center">
+                <p>Lolos tes BUMN berkat tryout dan pembahasannya.</p>
+                <h6>- Dika, Job Seeker</h6>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="testimonial text-center">
+                <p>Materi mudah dipahami dan mentor responsif.</p>
+                <h6>- Sinta, SMP</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <a href="https://wa.me/6280000000000" class="chat-float"
+      ><i class="bx bxl-whatsapp"></i
+    ></a>
+    <section id="kontak" class="py-5 bg-light reveal">
+      <div class="container text-center">
+        <h2 class="section-title mb-4">Hubungi Kami</h2>
+        <p>Email: info@akarlangit.com | WhatsApp: 08xxxxxxxxxx</p>
+        <button class="btn btn-primary" onclick="showMsg()">
+          Daftar Sekarang
+        </button>
+      </div>
+    </section>
+    <footer class="footer pt-5 pb-3">
+      <div class="container position-relative">
+        <div class="row g-4 text-start">
+          <div class="col-md-4">
+            <h3 class="fw-bold">Akar Langit</h3>
+            <p>
+              Platform bimbel online modern untuk membantu siswa dan pejuang
+              karier meraih masa depan terbaik.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="bx bxl-instagram"></i></a
+              ><a href="#"><i class="bx bxl-facebook"></i></a
+              ><a href="#"><i class="bx bxl-youtube"></i></a
+              ><a href="#"><i class="bx bxl-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4 footer-links">
+            <h5 class="fw-bold mb-3">Navigasi</h5>
+            <a href="#tentang">Tentang</a><a href="#program">Program</a
+            ><a href="#keunggulan">Keunggulan</a><a href="#kontak">Kontak</a>
+          </div>
+          <div class="col-md-4 footer-links">
+            <h5 class="fw-bold mb-3">Kontak</h5>
+            <a href="#">info@akarlangit.com</a><a href="#">+62 800 0000 0000</a
+            ><a href="#">Indonesia</a>
+          </div>
+        </div>
+        <hr class="border-secondary my-4" />
+        <div class="text-center">© 2026 Akar Langit. All Rights Reserved.</div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function showMsg() {
+        alert("Terima kasih telah tertarik bergabung dengan Akar Langit!");
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("active");
+          });
+        },
+        { threshold: 0.2 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+      window.addEventListener("scroll", () => {
+        document.querySelector(".navbar").style.background =
+          window.scrollY > 50 ? "rgba(255,107,53,.95)" : "rgba(255,107,53,.75)";
+      });
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loader").style.display = "none";
+        }, 900);
+      });
+    </script>
+  </body>
+</html>
