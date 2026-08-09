@@ -3,500 +3,1568 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akar Langit - Bimbel Online</title>
+
+    <title>Akar Langit - Bimbel & Les Privat</title>
+
+    <!-- Bootstrap -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
+
+    <!-- Boxicons -->
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
     />
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: Arial, sans-serif;
-        background: #fff7f2;
-        overflow-x: hidden;
-      }
-      .navbar {
-        background: rgba(255, 107, 53, 0.9);
-        backdrop-filter: blur(10px);
-      }
-      .hero {
-        background: linear-gradient(135deg, #ff6b35, #ff9f1c);
-        color: #fff;
-        padding: 140px 0;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero:before,
-      .hero:after {
-        content: "";
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.12);
-        animation: float 8s infinite ease-in-out;
-      }
-      .hero:before {
-        width: 260px;
-        height: 260px;
-        top: -60px;
-        left: -60px;
-      }
-      .hero:after {
-        width: 180px;
-        height: 180px;
-        bottom: -40px;
-        right: 10%;
-      }
-      .card {
-        border: none;
-        border-radius: 18px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        transition: 0.35s;
-      }
-      .card:hover {
-        transform: translateY(-10px) scale(1.02);
-      }
-      .section-title {
-        font-weight: 800;
-      }
-      .footer {
-        background: linear-gradient(135deg, #1f1f1f, #2f2f2f);
-        color: #fff;
-        position: relative;
-        overflow: hidden;
-      }
-      .footer:before {
-        content: "";
-        position: absolute;
-        top: -40px;
-        right: -40px;
-        width: 180px;
-        height: 180px;
-        background: rgba(255, 107, 53, 0.18);
-        border-radius: 50%;
-      }
-      .footer:after {
-        content: "";
-        position: absolute;
-        bottom: -50px;
-        left: -50px;
-        width: 220px;
-        height: 220px;
-        background: rgba(255, 159, 28, 0.12);
-        border-radius: 50%;
-      }
-      .footer-links a {
-        color: #ddd;
-        text-decoration: none !important;
-        display: block;
-        margin: 6px 0;
-        transition: 0.3s;
-        border-bottom: none;
-      }
-      .footer-links a:hover {
-        color: #ff9f1c;
-        transform: translateX(5px);
-      }
-      .social-icons a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.08);
-        color: #fff;
-        margin: 0 6px;
-        font-size: 18px;
-        transition: 0.3s;
-        text-decoration: none;
-        border-bottom: none;
-      }
-      .social-icons a:hover {
-        background: #ff6b35;
-        transform: translateY(-4px);
-      }
-      .icon-lg {
-        font-size: 42px;
-        color: #ff6b35;
-      }
-      .glass {
-        background: rgba(255, 255, 255, 0.14);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 18px;
-      }
-      .reveal {
-        opacity: 0;
-        transform: translateY(40px);
-        transition: 1s;
-      }
-      .reveal.active {
-        opacity: 1;
-        transform: none;
-      }
-      .btn-modern {
-        border-radius: 30px;
-        padding: 12px 28px;
-        font-weight: 700;
-      }
-      .stats {
-        margin-top: 40px;
-      }
-      .stats h3 {
-        font-weight: 800;
-      }
-      .wave {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-      }
-      .pricing-card {
-        background: #fff;
-        border-radius: 22px;
-        padding: 30px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        transition: 0.35s;
-      }
-      .pricing-card:hover {
-        transform: translateY(-8px);
-      }
-      .testimonial {
-        background: #fff;
-        border-radius: 20px;
-        padding: 25px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      }
-      .badge-popular {
-        background: #ff9f1c;
-        color: #fff;
-        padding: 6px 14px;
-        border-radius: 30px;
-        font-size: 12px;
-      }
-      .chat-float {
-        position: fixed;
-        right: 22px;
-        bottom: 22px;
-        width: 58px;
-        height: 58px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 30px;
-        background: #25d366;
-        color: #fff;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        z-index: 999;
-      }
-      .loader {
-        position: fixed;
-        inset: 0;
-        background: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-      }
-      .spinner-grow {
-        width: 4rem;
-        height: 4rem;
-      }
-      @keyframes float {
-        50% {
-          transform: translateY(25px);
-        }
-      }
-    </style>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
   </head>
+
   <body>
+    <!-- 
+         LOADER
+          -->
+
     <div class="loader" id="loader">
       <div class="spinner-grow text-primary"></div>
     </div>
+
+    <!-- 
+         NAVBAR
+          -->
+
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="#">Akar Langit</a>
+        <a class="navbar-brand fw-bold" href="#"> Akar Langit </a>
+
         <button
           class="navbar-toggler"
+          type="button"
           data-bs-toggle="collapse"
           data-bs-target="#nav"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="nav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link" href="#tentang">Tentang</a>
+              <a class="nav-link" href="#tentang"> Tentang </a>
             </li>
+
             <li class="nav-item">
-              <a class="nav-link" href="#program">Program</a>
+              <a class="nav-link" href="#program"> Program </a>
             </li>
+
             <li class="nav-item">
-              <a class="nav-link" href="#keunggulan">Keunggulan</a>
+              <a class="nav-link" href="#keunggulan"> Keunggulan </a>
             </li>
+
             <li class="nav-item">
-              <a class="nav-link" href="#kontak">Kontak</a>
+              <a class="nav-link" href="#kontak"> Kontak </a>
             </li>
           </ul>
+
+          <!-- =================================================
+       LOGIN & DAFTAR
+       ================================================= -->
+
+          <div class="navbar-auth">
+            <a href="login.html" class="btn-login">
+              <i class="bx bx-log-in me-1"></i>
+              Login
+            </a>
+
+            <a href="daftar.html" class="btn-register">
+              <i class="bx bx-user-plus me-1"></i>
+              Daftar
+            </a>
+          </div>
         </div>
       </div>
     </nav>
-    <section class="hero text-center">
-      <div class="container position-relative">
+
+    <!-- 
+         HERO
+          -->
+
+    <section class="hero">
+      <!-- CIRCLE DEKORASI -->
+      <div class="hero-circle-one"></div>
+
+      <div class="hero-circle-two"></div>
+
+      <div class="container hero-content">
         <div class="row align-items-center">
-          <div class="col-lg-7 text-lg-start text-center">
-            <h1 class="display-3 fw-bold">
-              Belajar Lebih Tinggi Bersama Akar Langit
+          <!-- HERO TEXT -->
+
+          <div class="col-lg-7">
+            <h1 class="hero-title">
+              Belajar Lebih Tinggi
+              <br />
+              Bersama Akar Langit
             </h1>
-            <p class="lead">
-              Bimbel online modern untuk SD, SMP, SMA serta persiapan tes masuk
-              BUMN & CPNS.
+
+            <p class="hero-description">
+              Bimbel dan les privat modern untuk SD, SMP, SMA serta persiapan
+              tes masuk BUMN & CPNS.
             </p>
-            <a href="#program" class="btn btn-light btn-modern mt-3 me-2"
-              >Lihat Program</a
-            ><a href="#kontak" class="btn btn-outline-light btn-modern mt-3"
-              >Konsultasi</a
-            >
-            <div class="row text-center stats">
-              <div class="col-4">
-                <h3>5K+</h3>
-                <small>Siswa</small>
-              </div>
-              <div class="col-4">
-                <h3>120+</h3>
-                <small>Mentor</small>
-              </div>
-              <div class="col-4">
-                <h3>95%</h3>
-                <small>Kepuasan</small>
-              </div>
+
+            <div>
+              <a href="#program" class="btn btn-light btn-modern me-3">
+                Lihat Program
+              </a>
+
+              <a href="#kontak" class="btn btn-outline-light btn-modern">
+                Konsultasi
+              </a>
             </div>
           </div>
-          <div class="col-lg-5 mt-4 mt-lg-0">
-            <div class="glass p-4 text-center">
-              <i class="bx bxs-graduation display-1"></i>
+
+          <!-- =================================================
+               HERO CARD
+               ================================================= -->
+
+          <div class="col-lg-5">
+            <div class="hero-glass">
+              <i class="bx bxs-graduation"></i>
+
               <h4>Kelas Interaktif</h4>
+
               <p>
                 Live class, video replay, tryout online, dan progress report.
               </p>
             </div>
           </div>
         </div>
-        <svg class="wave" viewBox="0 0 1440 120">
+
+        <!-- =================================================
+             STATISTIK
+             ================================================= -->
+
+        <div class="row hero-stats">
+          <div class="col-4 stat-item">
+            <div class="stat-number">5K+</div>
+
+            <div class="stat-label">Siswa Aktif</div>
+          </div>
+
+          <div class="col-4 stat-item">
+            <div class="stat-number">120+</div>
+
+            <div class="stat-label">Pengajar Profesional</div>
+          </div>
+
+          <div class="col-4 stat-item">
+            <div class="stat-number">95%</div>
+
+            <div class="stat-label">Tingkat Kepuasan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 
+           WAVE ANIMATION
+            -->
+
+      <div class="waves-container">
+        <!-- WAVE BACK -->
+
+        <svg
+          class="wave wave-back"
+          viewBox="0 0 2880 390"
+          preserveAspectRatio="none"
+        >
           <path
             fill="#fff7f2"
-            d="M0,64L80,74.7C160,85,320,107,480,101.3C640,96,800,64,960,53.3C1120,43,1280,53,1360,58.7L1440,64L1440,160L1360,160C1280,160,1120,160,960,160C800,160,640,160,480,160C320,160,160,160,80,160L0,160Z"
-          ></path>
+            d="
+              M0 180
+              C180 120, 360 120, 540 180
+              S900 240, 1080 180
+              S1440 120, 1620 180
+              S1980 240, 2160 180
+              S2520 120, 2700 180
+              S2820 220, 2880 180
+              L2880 390
+              L0 390
+              Z
+            "
+          />
+        </svg>
+
+        <!-- WAVE MIDDLE -->
+
+        <svg
+          class="wave wave-middle"
+          viewBox="0 0 2880 390"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#fff7f2"
+            d="
+              M0 230
+              C180 170, 360 170, 540 230
+              S900 290, 1080 230
+              S1440 170, 1620 230
+              S1980 290, 2160 230
+              S2520 170, 2700 230
+              S2820 270, 2880 230
+              L2880 390
+              L0 390
+              Z
+            "
+          />
+        </svg>
+
+        <!-- WAVE FRONT -->
+
+        <svg
+          class="wave wave-front"
+          viewBox="0 0 2880 390"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#fff7f2"
+            d="
+              M0 285
+              C180 225, 360 225, 540 285
+              S900 345, 1080 285
+              S1440 225, 1620 285
+              S1980 345, 2160 285
+              S2520 225, 2700 285
+              S2820 325, 2880 285
+              L2880 390
+              L0 390
+              Z
+            "
+          />
+        </svg>
+
+        <!-- WAVE GARIS TIPIS -->
+
+        <svg
+          class="wave"
+          viewBox="0 0 2880 390"
+          preserveAspectRatio="none"
+          style="
+            z-index: 10;
+            opacity: 0.35;
+            animation: waveMoveMiddle 12s linear infinite;
+          "
+        >
+          <path
+            d="
+              M0 205
+              C180 145, 360 145, 540 205
+              S900 265, 1080 205
+              S1440 145, 1620 205
+              S1980 265, 2160 205
+              S2520 145, 2700 205
+              S2820 245, 2880 205
+            "
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="7"
+          />
+        </svg>
+
+        <!-- WAVE GARIS DEPAN -->
+
+        <svg
+          class="wave"
+          viewBox="0 0 2880 390"
+          preserveAspectRatio="none"
+          style="
+            z-index: 11;
+            opacity: 0.55;
+            animation: waveMoveFront 9s linear infinite reverse;
+          "
+        >
+          <path
+            d="
+              M0 275
+              C180 215, 360 215, 540 275
+              S900 335, 1080 275
+              S1440 215, 1620 275
+              S1980 335, 2160 275
+              S2520 215, 2700 275
+              S2820 315, 2880 275
+            "
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="5"
+          />
         </svg>
       </div>
     </section>
+
+    <!-- 
+         TENTANG
+          -->
+
     <section id="tentang" class="py-5 reveal">
       <div class="container text-center">
         <h2 class="section-title mb-4">Tentang Kami</h2>
+
         <p>
-          Akar Langit adalah platform bimbingan belajar online yang membantu
-          siswa dan pencari kerja mencapai impian melalui pembelajaran
-          interaktif, mentor berpengalaman, dan materi terupdate.
+          Akar Langit adalah platform belajar yang menyediakan bimbel dan les
+          privat untuk membantu siswa dan pencari kerja mencapai tujuan melalui
+          pembelajaran interaktif, mentor berpengalaman, dan materi terupdate.
         </p>
       </div>
     </section>
+
+    <!-- 
+         PROGRAM
+          -->
+
     <section id="program" class="py-5 bg-light reveal">
       <div class="container">
-        <h2 class="section-title text-center mb-5">Program Kami</h2>
+        <h2 class="section-title text-center mb-2">Bimbel & Les Privat</h2>
+
+        <p class="text-center text-muted mb-5">
+          Pilih cara belajar yang paling sesuai dengan kebutuhanmu.
+        </p>
+
         <div class="row g-4">
-          <div class="col-md-3">
-            <div class="card h-100 text-center p-3">
-              <i class="bx bxs-book icon-lg"></i>
-              <h5>SD</h5>
-              <p>Belajar dasar matematika, IPA, Bahasa Indonesia.</p>
+          <!-- =================================================
+               BIMBEL
+               ================================================= -->
+
+          <div class="col-lg-6">
+            <div class="card h-100 p-4">
+              <div class="text-center mb-3">
+                <i class="bx bxs-school icon-lg"></i>
+
+                <h3 class="fw-bold mt-2">Bimbel</h3>
+
+                <p class="text-muted">
+                  Program belajar terstruktur dengan materi, jadwal, latihan,
+                  dan target belajar yang jelas.
+                </p>
+              </div>
+
+              <div class="row g-3 mt-2">
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> SD </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      Materi dasar & pendampingan
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> SMP </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      Pendalaman materi & ujian
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> SMA </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      Mapel utama & persiapan PTN
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> UTBK / BUMN / CPNS </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      Tryout & persiapan tes
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center mt-4">
+                <a href="#paket" class="btn btn-primary btn-modern">
+                  Lihat Program Bimbel
+                </a>
+              </div>
             </div>
           </div>
-          <div class="col-md-3">
-            <div class="card h-100 text-center p-3">
-              <i class="bx bxs-school icon-lg"></i>
-              <h5>SMP</h5>
-              <p>Pendalaman materi dan persiapan ujian.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card h-100 text-center p-3">
-              <i class="bx bxs-graduation icon-lg"></i>
-              <h5>SMA</h5>
-              <p>Fokus UTBK, SNBT, dan mapel utama.</p>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="card h-100 text-center p-3">
-              <i class="bx bxs-briefcase icon-lg"></i>
-              <h5>BUMN & CPNS</h5>
-              <p>Tryout, psikotes, TWK, TIU, TKP.</p>
+
+          <!-- =================================================
+               LES PRIVAT
+               ================================================= -->
+
+          <div class="col-lg-6">
+            <div class="card h-100 p-4">
+              <div class="text-center mb-3">
+                <i class="bx bx-user-voice icon-lg"></i>
+
+                <h3 class="fw-bold mt-2">Les Privat</h3>
+
+                <p class="text-muted">
+                  Belajar lebih personal bersama pengajar sesuai mata pelajaran,
+                  target, dan jadwal yang kamu butuhkan.
+                </p>
+              </div>
+
+              <div class="row g-3 mt-2">
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> Matematika </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      SD, SMP, SMA
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> Bahasa Inggris </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      Dasar hingga lanjutan
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> IPA </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      Belajar sesuai kebutuhan
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="p-3 rounded-3 bg-light h-100">
+                    <strong> Mapel Lainnya </strong>
+
+                    <small class="d-block text-muted mt-1">
+                      Bisa disesuaikan
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center mt-4">
+                <a href="#kontak" class="btn btn-outline-primary btn-modern">
+                  Konsultasi Les Privat
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- 
+     KEUNGGULAN
+      -->
+
     <section id="keunggulan" class="py-5 reveal">
       <div class="container">
-        <h2 class="section-title text-center mb-5">Kenapa Memilih Kami?</h2>
-        <div class="row g-4 text-center">
-          <div class="col-md-4">
-            <i class="bx bx-video icon-lg"></i>
-            <h5>Kelas Live</h5>
-            <p>Belajar langsung bersama mentor profesional.</p>
-          </div>
-          <div class="col-md-4">
-            <i class="bx bx-time-five icon-lg"></i>
-            <h5>Fleksibel</h5>
-            <p>Akses materi kapan saja dan di mana saja.</p>
-          </div>
-          <div class="col-md-4">
-            <i class="bx bx-bar-chart-alt icon-lg"></i>
-            <h5>Progress Report</h5>
-            <p>Pantau perkembangan belajar secara berkala.</p>
-          </div>
+        <!-- =================================================
+         HEADER
+         ================================================= -->
+
+        <div class="text-center">
+          <span
+            class="badge rounded-pill px-3 py-2 mb-3"
+            style="background: rgba(255, 107, 53, 0.1); color: #ff6633"
+          >
+            <i class="bx bx-star me-1"></i>
+            Keunggulan Akar Langit
+          </span>
+
+          <h2 class="section-title mb-2">Kenapa Memilih Kami?</h2>
+
+          <p class="feature-description mt-2">
+            Kami menghadirkan pengalaman belajar yang fleksibel dengan pilihan
+            pembelajaran <strong>online maupun offline</strong>, baik untuk
+            bimbel maupun les privat.
+          </p>
         </div>
-      </div>
-    </section>
-    <section class="py-5 reveal">
-      <div class="container">
-        <h2 class="section-title text-center mb-5">Paket Belajar</h2>
+
+        <!-- =================================================
+         FEATURE CARDS
+         ================================================= -->
+
         <div class="row g-4">
-          <div class="col-md-4">
-            <div class="pricing-card text-center">
-              <h4>Basic</h4>
-              <h2 class="fw-bold">Rp99K</h2>
-              <p>/bulan</p>
-              <p>Akses video materi + latihan soal</p>
-              <button class="btn btn-outline-primary btn-modern">
-                Pilih Paket
-              </button>
+          <!-- =================================================
+           ONLINE & OFFLINE
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bx bx-devices"></i>
+              </div>
+
+              <h5>Online & Offline</h5>
+
+              <p>
+                Pilih cara belajar yang paling nyaman. Ikuti pembelajaran secara
+                online dari mana saja atau hadir langsung untuk belajar secara
+                offline.
+              </p>
+
+              <div class="learning-mode">
+                <span>
+                  <i class="bx bx-wifi"></i>
+                  Online
+                </span>
+
+                <span>
+                  <i class="bx bx-building"></i>
+                  Offline
+                </span>
+              </div>
             </div>
           </div>
-          <div class="col-md-4">
-            <div class="pricing-card text-center border border-primary">
-              <span class="badge-popular">POPULAR</span>
-              <h4 class="mt-3">Pro</h4>
-              <h2 class="fw-bold">Rp199K</h2>
-              <p>/bulan</p>
-              <p>Live class + tryout + mentor</p>
-              <button class="btn btn-primary btn-modern">Pilih Paket</button>
+
+          <!-- =================================================
+           BIMBEL & LES PRIVAT
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bx bx-book-reader"></i>
+              </div>
+
+              <h5>Bimbel & Les Privat</h5>
+
+              <p>
+                Tersedia pembelajaran dalam kelas maupun les privat 1-on-1 yang
+                dapat disesuaikan dengan kebutuhan dan target belajar.
+              </p>
+
+              <div class="learning-mode">
+                <span>
+                  <i class="bx bx-group"></i>
+                  Bimbel
+                </span>
+
+                <span>
+                  <i class="bx bx-user"></i>
+                  Privat
+                </span>
+              </div>
             </div>
           </div>
-          <div class="col-md-4">
-            <div class="pricing-card text-center">
-              <h4>Elite</h4>
-              <h2 class="fw-bold">Rp299K</h2>
-              <p>/bulan</p>
-              <p>Semua fitur + konsultasi privat</p>
-              <button class="btn btn-outline-primary btn-modern">
-                Pilih Paket
-              </button>
+
+          <!-- =================================================
+           PENGAJAR PROFESIONAL
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bx bx-user-voice"></i>
+              </div>
+
+              <h5>Pengajar Profesional</h5>
+
+              <p>
+                Belajar bersama pengajar yang berpengalaman dan siap membantu
+                memahami materi serta meningkatkan kemampuan belajar.
+              </p>
+
+              <div class="learning-mode">
+                <span>
+                  <i class="bx bx-check-circle"></i>
+                  Berpengalaman
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+           JADWAL FLEKSIBEL
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bx bx-calendar"></i>
+              </div>
+
+              <h5>Jadwal Fleksibel</h5>
+
+              <p>
+                Atur waktu belajar sesuai kebutuhan, terutama untuk layanan les
+                privat yang dapat menyesuaikan jadwal siswa.
+              </p>
+
+              <div class="learning-mode">
+                <span>
+                  <i class="bx bx-time-five"></i>
+                  Fleksibel
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+           MATERI & LATIHAN
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bx bx-task"></i>
+              </div>
+
+              <h5>Materi & Latihan</h5>
+
+              <p>
+                Dilengkapi materi pembelajaran dan latihan soal untuk membantu
+                siswa memahami konsep serta mengukur kemampuan secara bertahap.
+              </p>
+
+              <div class="learning-mode">
+                <span>
+                  <i class="bx bx-book-open"></i>
+                  Materi
+                </span>
+
+                <span>
+                  <i class="bx bx-edit"></i>
+                  Latihan
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+           PROGRESS BELAJAR
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bx bx-bar-chart-alt-2"></i>
+              </div>
+
+              <h5>Progress Belajar</h5>
+
+              <p>
+                Perkembangan belajar dapat dipantau secara berkala sehingga
+                siswa dan orang tua dapat mengetahui progres yang telah dicapai.
+              </p>
+
+              <div class="learning-mode">
+                <span>
+                  <i class="bx bx-line-chart"></i>
+                  Evaluasi
+                </span>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- =================================================
+         BOTTOM CTA
+         ================================================= -->
+
+        <div class="text-center mt-5">
+          <p class="text-muted mb-0">
+            <i class="bx bx-bulb me-1" style="color: #ff6633"></i>
+
+            Belajar sesuai kebutuhan, pilih metode yang paling nyaman untukmu.
+
+            <a
+              href="#paket"
+              class="fw-bold text-decoration-none"
+              style="color: #ff6633"
+            >
+              Lihat Program Belajar
+            </a>
+          </p>
+        </div>
       </div>
     </section>
+
+    <!-- 
+     PROGRAM BELAJAR
+      -->
+
+    <section id="paket" class="program-section py-5 reveal">
+      <div class="container">
+        <!-- =================================================
+         HEADER
+         ================================================= -->
+
+        <div class="text-center mb-5">
+          <span
+            class="badge rounded-pill px-3 py-2 mb-3"
+            style="background: rgba(255, 107, 53, 0.1); color: #ff6633"
+          >
+            <i class="bx bx-book-open me-1"></i>
+            Program Belajar
+          </span>
+
+          <h2 class="section-title mb-2">Pilih Program Belajarmu</h2>
+
+          <p class="text-muted mx-auto" style="max-width: 650px">
+            Temukan program belajar yang sesuai dengan kebutuhanmu, mulai dari
+            bimbel reguler, les privat, hingga persiapan berbagai tes.
+          </p>
+        </div>
+
+        <!-- =================================================
+         PROGRAM CARDS
+         ================================================= -->
+
+        <div class="row g-4 align-items-stretch">
+          <!-- =================================================
+           BIMBEL REGULER
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="program-card">
+              <div class="program-icon">
+                <i class="bx bxs-school"></i>
+              </div>
+
+              <span class="program-badge"> Populer </span>
+
+              <h4>Bimbel Reguler</h4>
+
+              <p class="program-description">
+                Belajar bersama dalam kelas terstruktur dengan materi, latihan
+                soal, dan pendampingan dari pengajar profesional.
+              </p>
+
+              <div class="program-price">
+                <small> Mulai dari </small>
+
+                <strong> Rp99K </strong>
+
+                <span> / bulan </span>
+              </div>
+
+              <ul class="program-features">
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Materi pembelajaran terstruktur
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Latihan soal dan pembahasan
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Akses video pembelajaran
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Progress belajar
+                </li>
+              </ul>
+
+              <a href="#kontak" class="btn btn-outline-primary program-btn">
+                Lihat Program
+                <i class="bx bx-right-arrow-alt ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- =================================================
+           LES PRIVAT
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="program-card popular">
+              <div class="program-icon">
+                <i class="bx bx-user-voice"></i>
+              </div>
+
+              <span class="program-badge"> Pilihan Fleksibel </span>
+
+              <h4>Les Privat</h4>
+
+              <p class="program-description">
+                Pembelajaran lebih personal dengan pengajar yang menyesuaikan
+                materi, jadwal, dan target belajar sesuai kebutuhanmu.
+              </p>
+
+              <div class="program-price">
+                <small> Mulai dari </small>
+
+                <strong> Rp75K </strong>
+
+                <span> / sesi </span>
+              </div>
+
+              <ul class="program-features">
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Belajar 1-on-1 bersama pengajar
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Jadwal belajar fleksibel
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Materi sesuai kebutuhan
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Fokus pada target belajar
+                </li>
+              </ul>
+
+              <a href="#kontak" class="btn btn-primary program-btn">
+                Konsultasi Privat
+                <i class="bx bx-right-arrow-alt ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- =================================================
+           PERSIAPAN TES
+           ================================================= -->
+
+          <div class="col-lg-4 col-md-6">
+            <div class="program-card">
+              <div class="program-icon">
+                <i class="bx bx-target-lock"></i>
+              </div>
+
+              <span class="program-badge"> Target Prestasi </span>
+
+              <h4>Persiapan Tes</h4>
+
+              <p class="program-description">
+                Program khusus untuk mempersiapkan diri menghadapi UTBK, BUMN,
+                CPNS, dan berbagai tes masuk lainnya.
+              </p>
+
+              <div class="program-price">
+                <small> Mulai dari </small>
+
+                <strong> Rp149K </strong>
+
+                <span> / program </span>
+              </div>
+
+              <ul class="program-features">
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Materi sesuai jenis tes
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Tryout dan latihan soal
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Pembahasan soal
+                </li>
+
+                <li>
+                  <i class="bx bx-check-circle"></i>
+                  Evaluasi hasil tryout
+                </li>
+              </ul>
+
+              <a href="#kontak" class="btn btn-outline-primary program-btn">
+                Lihat Program
+                <i class="bx bx-right-arrow-alt ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================
+         BOTTOM NOTE
+         ================================================= -->
+
+        <div class="text-center mt-5">
+          <p class="text-muted mb-0">
+            <i class="bx bx-info-circle me-1" style="color: #ff6633"></i>
+
+            Belum yakin memilih program?
+
+            <a
+              href="#kontak"
+              class="fw-bold text-decoration-none"
+              style="color: #ff6633"
+            >
+              Konsultasikan dengan kami
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+     TESTIMONI
+      -->
+
     <section class="py-5 bg-light reveal">
       <div class="container">
-        <h2 class="section-title text-center mb-5">Testimoni Siswa</h2>
-        <div id="testi" class="carousel slide" data-bs-ride="carousel">
+        <h2 class="section-title text-center mb-2">Testimoni Siswa</h2>
+
+        <p class="text-center text-muted mb-5">
+          Cerita dan pengalaman siswa belajar bersama Akar Langit.
+        </p>
+
+        <div
+          id="testi"
+          class="carousel slide"
+          data-bs-ride="carousel"
+          data-bs-interval="4000"
+        >
+          <!-- INDICATORS -->
+
+          <div class="carousel-indicators">
+            <button
+              type="button"
+              data-bs-target="#testi"
+              data-bs-slide-to="0"
+              class="active"
+              aria-current="true"
+              aria-label="Testimoni 1"
+            ></button>
+
+            <button
+              type="button"
+              data-bs-target="#testi"
+              data-bs-slide-to="1"
+              aria-label="Testimoni 2"
+            ></button>
+
+            <button
+              type="button"
+              data-bs-target="#testi"
+              data-bs-slide-to="2"
+              aria-label="Testimoni 3"
+            ></button>
+          </div>
+
           <div class="carousel-inner">
+            <!-- =================================================
+             SLIDE 1
+             ================================================= -->
+
             <div class="carousel-item active">
-              <div class="testimonial text-center">
-                <p>Belajar di Akar Langit bikin nilai saya naik drastis!</p>
-                <h6>- Rani, SMA</h6>
+              <div class="row g-4 testimonial-row">
+                <!-- TESTIMONI 1 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/44.jpg"
+                      alt="Rani"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Belajar di Akar Langit bikin nilai saya naik drastis!
+                      Materinya mudah dipahami dan pengajarnya sangat membantu."
+                    </p>
+
+                    <h6 class="testimonial-name">Rani</h6>
+
+                    <div class="testimonial-role">Siswa SMA</div>
+                  </div>
+                </div>
+
+                <!-- TESTIMONI 2 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/men/32.jpg"
+                      alt="Dika"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Lolos tes BUMN berkat tryout dan pembahasannya. Latihan
+                      soalnya sangat membantu saya mempersiapkan diri."
+                    </p>
+
+                    <h6 class="testimonial-name">Dika</h6>
+
+                    <div class="testimonial-role">Job Seeker</div>
+                  </div>
+                </div>
+
+                <!-- TESTIMONI 3 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/65.jpg"
+                      alt="Sinta"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Materi mudah dipahami dan mentor responsif. Saya jadi
+                      lebih semangat belajar setiap hari."
+                    </p>
+
+                    <h6 class="testimonial-name">Sinta</h6>
+
+                    <div class="testimonial-role">Siswa SMP</div>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <!-- =================================================
+             SLIDE 2
+             ================================================= -->
+
             <div class="carousel-item">
-              <div class="testimonial text-center">
-                <p>Lolos tes BUMN berkat tryout dan pembahasannya.</p>
-                <h6>- Dika, Job Seeker</h6>
+              <div class="row g-4 testimonial-row">
+                <!-- TESTIMONI 4 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/men/45.jpg"
+                      alt="Andi"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Belajarnya fleksibel dan bisa menyesuaikan dengan jadwal
+                      saya. Sangat cocok untuk persiapan ujian."
+                    </p>
+
+                    <h6 class="testimonial-name">Andi</h6>
+
+                    <div class="testimonial-role">Siswa SMA</div>
+                  </div>
+                </div>
+
+                <!-- TESTIMONI 5 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/68.jpg"
+                      alt="Nadia"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Pengajarnya sabar dan cara menjelaskan materinya mudah
+                      dimengerti. Nilai saya semakin meningkat."
+                    </p>
+
+                    <h6 class="testimonial-name">Nadia</h6>
+
+                    <div class="testimonial-role">Siswa SMP</div>
+                  </div>
+                </div>
+
+                <!-- TESTIMONI 6 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/men/67.jpg"
+                      alt="Fajar"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Tryout dan materi persiapannya sangat membantu saya
+                      menghadapi seleksi. Recommended!"
+                    </p>
+
+                    <h6 class="testimonial-name">Fajar</h6>
+
+                    <div class="testimonial-role">Peserta Tes BUMN</div>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <!-- =================================================
+             SLIDE 3
+             ================================================= -->
+
             <div class="carousel-item">
-              <div class="testimonial text-center">
-                <p>Materi mudah dipahami dan mentor responsif.</p>
-                <h6>- Sinta, SMP</h6>
+              <div class="row g-4 testimonial-row">
+                <!-- TESTIMONI 7 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/32.jpg"
+                      alt="Alya"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Saya lebih percaya diri menghadapi ujian setelah
+                      mengikuti program belajar di Akar Langit."
+                    </p>
+
+                    <h6 class="testimonial-name">Alya</h6>
+
+                    <div class="testimonial-role">Siswa SMA</div>
+                  </div>
+                </div>
+
+                <!-- TESTIMONI 8 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/men/52.jpg"
+                      alt="Rizky"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Materinya lengkap, latihan soal banyak, dan pembahasannya
+                      sangat jelas."
+                    </p>
+
+                    <h6 class="testimonial-name">Rizky</h6>
+
+                    <div class="testimonial-role">Peserta UTBK</div>
+                  </div>
+                </div>
+
+                <!-- TESTIMONI 9 -->
+
+                <div class="col-lg-4 col-md-6">
+                  <div class="testimonial text-center">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/47.jpg"
+                      alt="Maya"
+                      class="testimonial-img"
+                    />
+
+                    <div class="testimonial-stars">
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                      <i class="bx bxs-star"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                      "Belajar jadi lebih menyenangkan karena mentor selalu
+                      memberikan penjelasan dengan cara yang sederhana."
+                    </p>
+
+                    <h6 class="testimonial-name">Maya</h6>
+
+                    <div class="testimonial-role">Siswa SD</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREVIOUS -->
+
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#testi"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+
+            <span class="visually-hidden"> Previous </span>
+          </button>
+
+          <!-- NEXT -->
+
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#testi"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+
+            <span class="visually-hidden"> Next </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 
+         WHATSAPP
+          -->
+
+    <a
+      href="https://wa.me/6280000000000"
+      class="chat-float"
+      target="_blank"
+      aria-label="WhatsApp"
+    >
+      <i class="bx bxl-whatsapp"></i>
+    </a>
+
+    <!-- 
+     KONTAK
+      -->
+
+    <section id="kontak" class="contact-section py-5 reveal">
+      <div class="container">
+        <div class="contact-wrapper">
+          <!-- =================================================
+           HEADER
+           ================================================= -->
+
+          <div class="text-center mb-5">
+            <span
+              class="badge rounded-pill px-3 py-2 mb-3"
+              style="background: rgba(255, 107, 53, 0.1); color: #ff6633"
+            >
+              <i class="bx bx-message-rounded-dots me-1"></i>
+              Mari Terhubung
+            </span>
+
+            <h2 class="contact-title">Siap Mulai Belajar?</h2>
+
+            <p class="contact-description">
+              Jangan ragu untuk menghubungi kami. Tim Akar Langit siap membantu
+              Anda memilih program belajar yang paling sesuai dengan kebutuhan.
+            </p>
+          </div>
+
+          <!-- =================================================
+           CONTENT
+           ================================================= -->
+
+          <div class="row g-4 align-items-stretch">
+            <!-- =================================================
+             INFORMASI KONTAK
+             ================================================= -->
+
+            <div class="col-lg-6">
+              <div class="contact-info">
+                <!-- EMAIL -->
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="bx bx-envelope"></i>
+                  </div>
+
+                  <div>
+                    <h6>Email</h6>
+
+                    <p>info@akarlangit.com</p>
+                  </div>
+                </div>
+
+                <!-- WHATSAPP -->
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="bx bxl-whatsapp"></i>
+                  </div>
+
+                  <div>
+                    <h6>WhatsApp</h6>
+
+                    <p>08xxxxxxxxxx</p>
+                  </div>
+                </div>
+
+                <!-- LOKASI -->
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="bx bx-map"></i>
+                  </div>
+
+                  <div>
+                    <h6>Lokasi</h6>
+
+                    <p>Indonesia</p>
+                  </div>
+                </div>
+
+                <!-- JAM -->
+
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="bx bx-time-five"></i>
+                  </div>
+
+                  <div>
+                    <h6>Jam Layanan</h6>
+
+                    <p>Senin - Sabtu, 08.00 - 20.00</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- =================================================
+             CTA
+             ================================================= -->
+
+            <div class="col-lg-6">
+              <div
+                class="contact-cta h-100 d-flex flex-column justify-content-center"
+              >
+                <div class="contact-cta-icon">
+                  <i class="bx bx-rocket"></i>
+                </div>
+
+                <h4>Mulai Perjalanan Belajarmu</h4>
+
+                <p>
+                  Konsultasikan kebutuhan belajar Anda bersama tim Akar Langit
+                  dan dapatkan rekomendasi program yang tepat.
+                </p>
+
+                <div>
+                  <button class="btn btn-modern px-4" onclick="showMsg()">
+                    Daftar Sekarang
+                    <i class="bx bx-right-arrow-alt ms-1"></i>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <a href="https://wa.me/6280000000000" class="chat-float"
-      ><i class="bx bxl-whatsapp"></i
-    ></a>
-    <section id="kontak" class="py-5 bg-light reveal">
-      <div class="container text-center">
-        <h2 class="section-title mb-4">Hubungi Kami</h2>
-        <p>Email: info@akarlangit.com | WhatsApp: 08xxxxxxxxxx</p>
-        <button class="btn btn-primary" onclick="showMsg()">
-          Daftar Sekarang
-        </button>
-      </div>
-    </section>
+
+    <!-- 
+         FOOTER
+          -->
+
     <footer class="footer pt-5 pb-3">
       <div class="container position-relative">
         <div class="row g-4 text-start">
           <div class="col-md-4">
             <h3 class="fw-bold">Akar Langit</h3>
+
             <p>
-              Platform bimbel online modern untuk membantu siswa dan pejuang
+              Platform bimbel dan les privat untuk membantu siswa dan pejuang
               karier meraih masa depan terbaik.
             </p>
+
             <div class="social-icons">
-              <a href="#"><i class="bx bxl-instagram"></i></a
-              ><a href="#"><i class="bx bxl-facebook"></i></a
-              ><a href="#"><i class="bx bxl-youtube"></i></a
-              ><a href="#"><i class="bx bxl-whatsapp"></i></a>
+              <a href="#">
+                <i class="bx bxl-instagram"></i>
+              </a>
+
+              <a href="#">
+                <i class="bx bxl-facebook"></i>
+              </a>
+
+              <a href="#">
+                <i class="bx bxl-youtube"></i>
+              </a>
+
+              <a href="#">
+                <i class="bx bxl-whatsapp"></i>
+              </a>
             </div>
           </div>
+
           <div class="col-md-4 footer-links">
-            <h5 class="fw-bold mb-3">Navigasi</h5>
-            <a href="#tentang">Tentang</a><a href="#program">Program</a
-            ><a href="#keunggulan">Keunggulan</a><a href="#kontak">Kontak</a>
+            <h5 class="fw-bold mb-3">Menu</h5>
+
+            <a href="#tentang"> Tentang </a>
+
+            <a href="#program"> Bimbel & Les </a>
+
+            <a href="#keunggulan"> Keunggulan </a>
+
+            <a href="#paket"> Paket Bimbel </a>
+
+            <a href="#kontak"> Kontak </a>
           </div>
+
           <div class="col-md-4 footer-links">
             <h5 class="fw-bold mb-3">Kontak</h5>
-            <a href="#">info@akarlangit.com</a><a href="#">+62 800 0000 0000</a
-            ><a href="#">Indonesia</a>
+
+            <a href="#"> info@akarlangit.com </a>
+
+            <a href="#"> +62 800 0000 0000 </a>
+
+            <a href="#"> Indonesia </a>
           </div>
         </div>
+
         <hr class="border-secondary my-4" />
+
         <div class="text-center">© 2026 Akar Langit. All Rights Reserved.</div>
       </div>
     </footer>
+
+    <!-- 
+         BOOTSTRAP JAVASCRIPT
+          -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 
+         CUSTOM JAVASCRIPT
+          -->
+
     <script>
+      /* ==========================================
+         BUTTON DAFTAR
+         ========================================== */
+
       function showMsg() {
-        alert("Terima kasih telah tertarik bergabung dengan Akar Langit!");
+        alert(
+          "Terima kasih telah tertarik dengan Akar Langit! Silakan pilih program Bimbel atau Les Privat yang sesuai dengan kebutuhan belajar Anda.",
+        );
       }
+
+      /* ==========================================
+         REVEAL ANIMATION
+         ========================================== */
+
       const observer = new IntersectionObserver(
         (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) e.target.classList.add("active");
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
           });
         },
-        { threshold: 0.2 },
+
+        {
+          threshold: 0.15,
+        },
       );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => observer.observe(el));
-      window.addEventListener("scroll", () => {
-        document.querySelector(".navbar").style.background =
-          window.scrollY > 50 ? "rgba(255,107,53,.95)" : "rgba(255,107,53,.75)";
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        observer.observe(element);
       });
+
+      /* ==========================================
+         NAVBAR SCROLL
+         ========================================== */
+
+      window.addEventListener("scroll", () => {
+        const navbar = document.querySelector(".navbar");
+
+        if (window.scrollY > 50) {
+          navbar.style.background = "rgba(255, 107, 53, 0.97)";
+
+          navbar.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.08)";
+        } else {
+          navbar.style.background = "rgba(255, 107, 53, 0.92)";
+
+          navbar.style.boxShadow = "none";
+        }
+      });
+
+      /* ==========================================
+         LOADER
+         ========================================== */
+
       window.addEventListener("load", () => {
         setTimeout(() => {
-          document.getElementById("loader").style.display = "none";
-        }, 900);
+          const loader = document.getElementById("loader");
+
+          loader.style.opacity = "0";
+
+          loader.style.transition = "opacity 0.4s ease";
+
+          setTimeout(() => {
+            loader.style.display = "none";
+          }, 400);
+        }, 700);
       });
     </script>
   </body>
